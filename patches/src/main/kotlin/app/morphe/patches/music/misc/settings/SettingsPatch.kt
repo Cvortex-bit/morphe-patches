@@ -225,6 +225,12 @@ val settingsPatch = patch(
             "invoke-static {}, $MUSIC_ACTIVITY_HOOK_CLASS->onMainActivityCreate()V"
         )
 
+        // Installs a handler that copies uncaught exceptions to the clipboard.
+        youTubeMusicApplicationInitOnCreateHook.fingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, Lapp/morphe/extension/music/patches/CrashLoggerPatch;->install(Landroid/app/Activity;)V"
+        )
+
         BoldIconsFeatureFlagFingerprint.matchAll().forEach {
             it.method.insertLiteralOverride(
                 it.instructionMatches.first().index,
