@@ -474,37 +474,56 @@ public final class JavaScriptManager {
             return null;
         }
 
-        try {
-            Logger.printDebug(() -> "Starting download of: " + url);
-            Logger.printExceptionIfDebug(() -> Utils.isCurrentlyOnMainThread()
-                    ? "Debug: downloadUrl() called on main thread!"
-                    : null);
+        Logger.printExceptionIfDebug(() -> Utils.isCurrentlyOnMainThread()
+                ? "Debug: downloadUrl() called on main thread!"
+                : null);
 
-            final long start = System.currentTimeMillis();
-            final int connectionTimeoutMillis = 5000;
-            HttpURLConnection connection = Requester.openConnection(url);
-            connection.setFixedLengthStreamingMode(0);
-            connection.setRequestMethod("GET");
-            connection.setRequestProperty("User-Agent", USER_AGENT);
-            connection.setConnectTimeout(connectionTimeoutMillis);
-            connection.setReadTimeout(connectionTimeoutMillis);
-            final int responseCode = connection.getResponseCode();
+        // Retry once. Slow mobile networks and IPv6-only connections can fail the first request,
+        // which would otherwise leave the player JavaScript unavailable and break playback.
+        final int attempts = 2;
+        for (int attempt = 1; attempt <= attempts; attempt++) {
+            try {
+                Logger.printDebug(() -> "Starting download of: " + url + " (attempt " + attempt + ")");
 
-            final String content;
-            if (responseCode == HttpURLConnection.HTTP_OK) {
-                content = Requester.parseString(connection);
-            } else {
-                Logger.printDebug(() -> "Ignoring response code: " + responseCode);
-                content = null;
+                final long start = System.currentTimeMillis();
+                // The previous 5 seconds was too short for slow mobile connections.
+                final int connectionTimeoutMillis = 15000;
+                HttpURLConnection connection = Requester.openConnection(url);
+                connection.setFixedLengthStreamingMode(0);
+                connection.setRequestMethod("GET");
+                connection.setRequestProperty("User-Agent", USER_AGENT);
+                connection.setConnectTimeout(connectionTimeoutMillis);
+                connection.setReadTimeout(connectionTimeoutMillis);
+                final int responseCode = connection.getResponseCode();
+
+                final String content;
+                if (responseCode == HttpURLConnection.HTTP_OK) {
+                    content = Requester.parseString(connection);
+                } else {
+                    Logger.printDebug(() -> "Ignoring response code: " + responseCode);
+                    content = null;
+                }
+                // Don't disconnect, as connection may be reused in the near future.
+
+                Logger.printDebug(() -> "Download took: " + (System.currentTimeMillis() - start) + "ms for URL: " + url);
+                if (content != null) {
+                    return content;
+                }
+            } catch (SocketTimeoutException ex) {
+                Logger.printInfo(() -> "Download timed out: " + url);
+            } catch (IOException | RuntimeException ex) {
+                // RuntimeException is caught so a broken connection implementation cannot crash the app.
+                Logger.printInfo(() -> "Could not download URL: " + url, ex);
             }
-            // Don't disconnect, as connection may be reused in the near future.
 
-            Logger.printDebug(() -> "Download took: " + (System.currentTimeMillis() - start) + "ms for URL: " + url);
-            return content;
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Download timed out: " + url);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Could not download URL: " + url, ex);
+            if (attempt < attempts) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ignored) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
         }
 
         if (Logger.isDebugEnabled()) {
