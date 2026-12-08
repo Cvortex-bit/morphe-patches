@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches;
 
-import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -20,9 +19,11 @@ import android.widget.Toast;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
+import app.morphe.extension.shared.Utils;
+
 /**
  * Installs a crash handler that copies the stack trace to the clipboard and shows a toast,
- * so a crash can be reported without a computer or adb.
+ * so a crash can be reported from the phone without a computer or adb.
  */
 public final class CrashLoggerPatch {
     private static final String TAG = "MorpheCrash";
@@ -31,13 +32,15 @@ public final class CrashLoggerPatch {
     private CrashLoggerPatch() {
     }
 
-    public static void install(Activity activity) {
+    /**
+     * Injection point. Called when the main activity is created.
+     */
+    public static void install() {
         if (installed) {
             return;
         }
         installed = true;
 
-        final Context context = activity.getApplicationContext();
         final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
 
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
@@ -49,21 +52,24 @@ public final class CrashLoggerPatch {
             }
 
             try {
-                ClipboardManager clipboard =
-                        (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-                if (clipboard != null) {
-                    clipboard.setPrimaryClip(ClipData.newPlainText("Morphe crash log", log));
+                Context context = Utils.getContext();
+                if (context != null) {
+                    ClipboardManager clipboard =
+                            (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (clipboard != null) {
+                        clipboard.setPrimaryClip(ClipData.newPlainText("Morphe crash log", log));
+                    }
+                    new Handler(Looper.getMainLooper()).post(() ->
+                            Toast.makeText(context, "Crash log copied to clipboard", Toast.LENGTH_LONG).show());
                 }
             } catch (Throwable ex) {
                 Log.e(TAG, "Could not copy the crash log", ex);
             }
 
             try {
-                new Handler(Looper.getMainLooper()).post(() ->
-                        Toast.makeText(context, "Crash log copied to clipboard", Toast.LENGTH_LONG).show());
                 // Give the clipboard and toast a moment to reach the system before the process dies.
                 Thread.sleep(1500);
-            } catch (Throwable ignored) {
+            } catch (InterruptedException ignored) {
             }
 
             if (previous != null) {

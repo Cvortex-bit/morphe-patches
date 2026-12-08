@@ -70,6 +70,7 @@ public class MusicActivityHook extends BaseActivityHook {
     @SuppressWarnings("unused")
     public static void onMainActivityCreate() {
         Utils.setIsDarkModeEnabled(true);
+        app.morphe.extension.music.patches.CrashLoggerPatch.install();
     }
 
     /**
