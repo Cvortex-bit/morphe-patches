@@ -483,7 +483,8 @@ public final class JavaScriptManager {
         final int attempts = 2;
         for (int attempt = 1; attempt <= attempts; attempt++) {
             try {
-                Logger.printDebug(() -> "Starting download of: " + url + " (attempt " + attempt + ")");
+                final int currentAttempt = attempt;
+                Logger.printDebug(() -> "Starting download of: " + url + " (attempt " + currentAttempt + ")");
 
                 final long start = System.currentTimeMillis();
                 // The previous 5 seconds was too short for slow mobile connections.
