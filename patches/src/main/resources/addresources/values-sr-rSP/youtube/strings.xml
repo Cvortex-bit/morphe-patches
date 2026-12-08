@@ -2096,6 +2096,8 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Листа (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost ИСКЉУЧЕНО за овај канал</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost УКЉУЧЕНО за овај канал</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s видеојни · наставите или сачувајте на YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s видеојни · додирните да наставите у Ghost режиму</string>
   <string name="morphe_ghost_play_quick_power_hint">Додирните да промените Ghost режим</string>
   <string name="morphe_ghost_play_quick_save_btn">Сачувај</string>
   <string name="morphe_ghost_play_quick_save_history_title">Сачувај у историји гледања</string>

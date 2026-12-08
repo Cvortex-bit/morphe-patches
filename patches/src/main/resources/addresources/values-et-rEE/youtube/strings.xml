@@ -829,14 +829,14 @@ Avastamine saadab video ID-d, mitte YouTube'i küpsiseid või kontoandmeid. Alte
   <string name="morphe_caption_appearance_edge_group">Teksti serv</string>
   <string name="morphe_caption_appearance_inherit">Pärida</string>
   <string name="morphe_caption_appearance_default">Vaikimisi</string>
-  <string name="morphe_caption_appearance_color_auto">Auto</string>
+  <string name="morphe_caption_appearance_color_auto">Automaatne</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondenseeritud</string>
   <string name="morphe_caption_appearance_custom_font_remove_hint">Fonti eemaldamiseks vajuta pikalt</string>
-  <string name="morphe_caption_appearance_custom_font_remove_title">Eemaldada %s?</string>
-  <string name="morphe_caption_appearance_custom_font_remove_message">Eemaldada see font kõigist altekstiprofiilidest? Profiilid, mis seda kasutavad, kasutavad vaikimisfonti.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Eemalda %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Eemalda see font kõigist altekstiprofiilidest? Profiilid, mis seda kasutavad, kasutavad vaikimisfonti.</string>
   <string name="morphe_caption_appearance_custom_font_remove_failed">Fonti ei õnnestunud eemaldada.</string>
   <string name="morphe_caption_appearance_custom_font_invalid">Fonti ei õnnestunud laadida. Valige kehtiv TTF või OTF fail.</string>
   <string name="morphe_caption_appearance_hard_shadow">Kõva vari</string>
@@ -1113,7 +1113,7 @@ Auto paigutus
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Kui kaua jääb valgus tummestatud pärast skrollimise lõppemist. Väärtuse 0 korral tummestab valgust ainult skrollimine ja see taastub kohe pärast skrollimise lõppemist</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Tummesta skrollimise ajal</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Tummestab valgust, kui lehte skrollitakse või puudutatakse</string>
-  <string name="morphe_enhanced_ambient_mode_placement_title">Kuva valgust</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Kuva valgust kohas</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_1">Vaatamisleht ja täisekraan</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_2">Ainult vaatamisleht</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_3">Ainult täisekraan</string>
@@ -1966,12 +1966,12 @@ Nimekiri allalaaditakse GitHubist ja videod filtreeritakse teie seadmel"</string
   <string name="morphe_shorts_disable_background_playback_title">Keela taustal esitamine</string>
   <!-- misc.dailylimit.dailyVideoLimitPatch -->
   <string name="morphe_daily_video_limit_screen_title">Päevane videopiirang</string>
-  <string name="morphe_daily_video_limit_screen_summary">Peida Avalon ja Tellimuste feedid pärast teatud arv videotest päevas</string>
+  <string name="morphe_daily_video_limit_screen_summary">Peida Avaleht ja Tellimuste voogud pärast teatud arvu videoid päevas</string>
   <string name="morphe_daily_video_limit_enabled_title">Luba päevane videopiirang</string>
-  <string name="morphe_daily_video_limit_enabled_summary">Avalon ja Tellimuste feedid peidetakse, kui päevane piirang on saavutatud. Videod, mis mängivad ainult feedis, ei loeta</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Avaleht ja Tellimuste voogud peidetakse, kui päevane piirang on saavutatud. Videod, mis mängivad ainult voogus, ei loeta</string>
   <string name="morphe_daily_video_limit_max_title">Maksimaalne videode arv päevas</string>
-  <string name="morphe_daily_video_limit_max_summary">Maksimaalne ainikeste videoid vaatamise arv päevas enne voogude peitmist. Läbeneb automaatselt südaööl</string>
-  <string name="morphe_daily_video_limit_reached_message">Päevane videopiirk on saavutatud (%1$s / %2$s)</string>
+  <string name="morphe_daily_video_limit_max_summary">Maksimaalne unikaalsete videote vaatamise arv päevas enne voogude peitmist. Läbeneb automaatselt südaööl</string>
+  <string name="morphe_daily_video_limit_reached_message">Päevane videoliimitus on saavutatud (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Salvesta push-teavitusi</string>
   <string name="morphe_debug_save_push_notifications_summary">Salvestab vastuvõetud push-teavitused rakenduse andmetesse faili. Fail võib sisaldada privaatset infot, näiteks teavituste tekste ja kanalite nimesid</string>

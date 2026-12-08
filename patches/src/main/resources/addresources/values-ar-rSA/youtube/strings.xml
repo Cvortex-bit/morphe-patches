@@ -1967,9 +1967,9 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_disable_background_playback_title">تعطيل التشغيل في الخلفية</string>
   <!-- misc.dailylimit.dailyVideoLimitPatch -->
   <string name="morphe_daily_video_limit_screen_title">الحد اليومي للفيديوهات</string>
-  <string name="morphe_daily_video_limit_screen_summary">إخفاء موجزات \"الصفحة الرئيسية\" و\"الاشتراكات\" بعد مشاهدة عدد معين من مقاطع الفيديو في اليوم</string>
+  <string name="morphe_daily_video_limit_screen_summary">إخفاء خلاصات الصفحة الرئيسية والاشتراكات بعد مشاهدة عدد معين من الفيديوهات في اليوم</string>
   <string name="morphe_daily_video_limit_enabled_title">تفعيل الحد اليومي للفيديوهات</string>
-  <string name="morphe_daily_video_limit_enabled_summary">يتم إخفاء موجزات \"الصفحة الرئيسية\" و\"الاشتراكات\" بمجرد الوصول إلى الحد اليومي. لا يتم احتساب مقاطع الفيديو التي يتم تشغيلها في الموجز فقط</string>
+  <string name="morphe_daily_video_limit_enabled_summary">يتم إخفاء خلاصات الصفحة الرئيسية والاشتراكات بمجرد الوصول إلى الحد اليومي. لا يتم احتساب الفيديوهات التي يتم تشغيلها في الخلاصة فقط</string>
   <string name="morphe_daily_video_limit_max_title">الحد الأقصى للفيديوهات يوميًا</string>
   <string name="morphe_daily_video_limit_max_summary">أقصى عدد من الفيديوهات الفريدة التي يمكن مشاهدتها يوميًا قبل إخفاء الخلاصات. يتم إعادة الضبط تلقائيًا عند منتصف الليل</string>
   <string name="morphe_daily_video_limit_reached_message">تم الوصول إلى الحد اليومي للفيديوهات (%1$s / %2$s)</string>

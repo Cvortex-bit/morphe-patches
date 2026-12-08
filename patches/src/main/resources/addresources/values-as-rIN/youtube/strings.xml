@@ -1123,6 +1123,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">পোহৰটোৱে ভিডিঅ’ৰ সৈতে খাপ খাই চলিবলৈ কিমান সময় লয়। ০ ৰ সৈতে ই ভিডিঅ’টোৰ সৈতে খুব কাছৰ পৰা খাপ খাই চলে</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">পোহৰৰ শক্তি</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">ঘড়ীৰ পৃষ্ঠা আৰু ক’লা বৰ্গুলাত পোহৰ কিমান শক্তিশালী হ’ব</string>
+  <string name="morphe_interface_ambient_colors_title">ইণ্টাৰফেচ এম্বিয়েন্ট ৰঙবোৰ</string>
+  <string name="morphe_interface_ambient_colors_summary">ইয়াৰ থাম্বনেইল, বেনাৰ বা অ্যাভাটাৰৰ পৰা এটা কোমল আভাৰ সৈতে হোম আৰু চেনেল পৃষ্ঠাৰ ওপৰৰ অংশত ৰং প্ৰয়োগ কৰে</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts Embient mode</string>
   <string name="morphe_shorts_ambient_mode_summary">ভিডিঅ\'ৰ ৰংৰ সৈতে এটা কোমল উজ্জ্বলতাৰে Shorts ৰ চাৰিওফালৰ ক’লা অঞ্চলবোৰ পূৰণ কৰে</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->

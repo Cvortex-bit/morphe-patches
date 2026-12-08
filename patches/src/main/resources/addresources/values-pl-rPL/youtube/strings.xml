@@ -2095,6 +2095,8 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Automatyczny tryb ducha wyłączony dla tego kanału</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Automatyczny tryb ducha włączony dla tego kanału</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s filmów · wznowij lub zapisz w YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s filmów · dotknij, aby wznowić w trybie ducha</string>
   <string name="morphe_ghost_play_quick_power_hint">Dotknij, aby przełączyć tryb ducha</string>
   <string name="morphe_ghost_play_quick_save_btn">Zapisz</string>
   <string name="morphe_ghost_play_quick_save_history_title">Zapisz w historii oglądania</string>

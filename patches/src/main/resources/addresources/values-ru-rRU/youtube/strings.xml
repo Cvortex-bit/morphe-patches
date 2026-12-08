@@ -2096,6 +2096,8 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Список (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Авторежим призрака для этого канала выключен</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Авторежим призрака для этого канала включён</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s видео · продолжить просмотр или сохранить в YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s видео · нажмите, чтобы продолжить в режиме призрака</string>
   <string name="morphe_ghost_play_quick_power_hint">Нажмите, чтобы переключить режим призрака</string>
   <string name="morphe_ghost_play_quick_save_btn">Сохранить</string>
   <string name="morphe_ghost_play_quick_save_history_title">Сохранить в истории просмотров</string>
